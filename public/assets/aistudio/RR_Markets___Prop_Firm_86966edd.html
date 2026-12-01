@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>RR Markets – Trade Our Capital</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#0f1424;--mute:#5b6478;--line:#e2e6f0;--brand:#e11d48;--brand2:#7c3aed;--ok:#059669;--warn:#d97706;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0d18;--card:#121729;--text:#eef1fa;--mute:#98a2bd;--line:#232a42}}
+:root[data-theme="dark"]{--bg:#0a0d18;--card:#121729;--text:#eef1fa;--mute:#98a2bd;--line:#232a42}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:1080px;margin:auto;padding:0 18px 50px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;font-size:20px;text-decoration:none;color:inherit}.logo b{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu{display:flex;gap:6px;flex-wrap:wrap}
+.menu a{color:var(--mute);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.menu a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+h1{font-size:28px;margin:10px 0 4px;letter-spacing:-.6px}h2{font-size:19px;margin:0 0 10px}.sub{color:var(--mute);margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;padding:12px 22px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-size:15px;margin-top:16px}
+.btn.g{background:var(--card);color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--brand)}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>*{flex:1;min-width:200px}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.p-ok{background:#d1fae5;color:#065f46}.p-wait{background:#fef3c7;color:#92400e}.p-no{background:#fee2e2;color:#991b1b}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 14px}.bar div{height:100%;background:var(--ok)}.bar.r div{background:var(--warn)}
+.big{font-size:30px;font-weight:800}.mute{color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.note{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--mute);margin-top:14px}
+.legal h3{margin:16px 0 4px;font-size:16px}.legal p{color:var(--mute);font-size:14px;margin:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:12px 0 0;font-weight:400}.chk input{width:auto;margin-top:4px}
+.err{color:#dc2626;font-size:13px;margin-top:10px;min-height:18px}
+#app{max-width:860px;margin:auto}[hidden]{display:none!important}.menu-b{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer}canvas{display:block}.logo{text-decoration:none;color:inherit}
+#home .btn{display:inline-block;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff!important;padding:12px 24px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+#home .hero{text-align:center;padding:64px 0 40px}
+#home .hero h1{font-size:clamp(34px,6vw,60px);line-height:1.1;margin:0 0 16px;letter-spacing:-1.5px}
+#home .hero p{color:var(--mute);max-width:620px;margin:0 auto 26px;font-size:18px}
+#home .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:36px 0}
+#home .stat,#home .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+#home .stat b{display:block;font-size:28px}
+#home .stat span{color:var(--mute);font-size:13px}
+#home h2{font-size:30px;margin:60px 0 8px;letter-spacing:-.8px}
+#home .sub{color:var(--mute);margin:0 0 24px}
+#home .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#home .tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:600}
+#home .tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+#home .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+#home table{width:100%;border-collapse:collapse}
+#home td{padding:10px 0;border-bottom:1px solid var(--line)}
+#home td:last-child{text-align:right;font-weight:700}
+#home .price{font-size:42px;font-weight:800}
+#home .price small{font-size:14px;color:var(--mute);font-weight:500}
+#home .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+#home .n{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+#home .card h3{margin:0 0 6px;font-size:18px}
+#home .card p{margin:0;color:var(--mute);font-size:14.5px}
+#home .scroll{overflow-x:auto}
+#home .cmp th,#home .cmp td{padding:12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+#home .cmp td:last-child{text-align:left;font-weight:400}
+#home .ok{color:var(--ok);font-weight:700}
+#home details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+#home summary{cursor:pointer;font-weight:600}
+#home details p{color:var(--mute);margin:8px 0 0}
+#home .ceo{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+#home .av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px}
+#home .cta{text-align:center;margin:70px 0 30px;padding:46px 20px;border-radius:20px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+#home .cta h2{margin:0 0 10px}
+#home .cta .btn{background:#fff;color:#111!important}
+#home footer{color:var(--mute);font-size:12.5px;padding:30px 0 50px;border-top:1px solid var(--line)}.chip{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;margin:4px 4px 0 0;color:var(--mute)}
+.stp{display:flex;gap:8px;margin:10px 0 18px;flex-wrap:wrap}.stp div{flex:1;min-width:90px;padding:10px;border-radius:10px;border:1px solid var(--line);text-align:center;font-weight:600;font-size:14px;background:var(--card)}.stp .on{background:var(--brand);color:#fff;border-color:var(--brand)}.stp .done{border-color:var(--ok);color:var(--ok)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:600}.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+#home .grid3.mk{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}</style></head><body><div class="w">
+<nav><a class="logo" href="#home"><b>RR</b> Markets</a><div class="menu" id="menu"></div><button class="menu-b" id="th" title="Toggle theme">&#9680;</button></nav>
+<div id="home"><section class="hero"><h1>Trade our capital.<br>Keep up to <b style="color:var(--brand)">90%</b> of the profits.</h1>
+<p>RR Markets funds traders with up to $200,000 across Forex, CFDs and Futures. Choose 1-Step, 2-Step, Instant Funding or Futures. No ID upload to start, and payouts go out directly.</p>
+<a class="btn" href="#plans" data-s="plans">Start Your Challenge</a> <a class="btn" href="#labs" style="background:var(--card);color:var(--text)!important;border:1px solid var(--line)">Try RR Labs</a></section>
+<div class="stats"><div class="stat"><b>$200K</b><span>Max account size</span></div><div class="stat"><b>90%</b><span>Top profit split</span></div><div class="stat"><b>Instant</b><span>Direct payouts</span></div><div class="stat"><b>4</b><span>Account types</span></div><div class="stat"><b>40+</b><span>Markets</span></div></div>
+<h2 id="plans">Choose your account</h2><p class="sub">Pick a type and a size. The fee is refunded with your first payout.</p>
+<div class="tabs" id="ttabs"></div><div class="tabs" id="tabs"></div>
+<div class="plan"><div class="card"><div class="price" id="price"></div><small style="color:var(--mute)">one-time fee, refundable</small><p id="pd" style="color:var(--mute);margin:10px 0"></p><button class="btn" onclick="startNow()">Get Started</button></div><div class="card"><table id="tbl"></table></div></div>
+<h2>Compare account types</h2><p class="sub">Simple rules for every trading style.</p><div class="card scroll" id="cmpt"></div>
+<h2 id="how">How it works</h2><p class="sub">From sign-up to payout in four steps.</p>
+<div class="grid3"><div class="card"><div class="n">1</div><h3>Choose and pay</h3><p>Pick a type and size, then start trading straight away. No documents to upload.</p></div>
+<div class="card"><div class="n">2</div><h3>Phase 1</h3><p>Reach the profit target while respecting the loss limits. No time limit.</p></div>
+<div class="card"><div class="n">3</div><h3>Phase 2</h3><p>On the 2-Step, hit a smaller target to confirm your consistency. 1-Step skips this.</p></div>
+<div class="card"><div class="n">4</div><h3>Funded and paid</h3><p>Trade the funded account and request direct payouts whenever you have profit.</p></div></div>
+<h2 id="markets">Markets you can trade</h2><p class="sub">Forex, CFDs and exchange-style Futures in one account.</p>
+<div class="grid3 mk"><div class="card"><h3>Forex</h3><p>Majors and minors with up to 1:100 leverage.</p><span class="chip">EURUSD</span><span class="chip">GBPUSD</span><span class="chip">USDJPY</span></div>
+<div class="card"><h3>Index CFDs</h3><p>Trade the world’s top indices.</p><span class="chip">US30</span><span class="chip">NAS100</span><span class="chip">GER40</span></div>
+<div class="card"><h3>Metals and Energy CFDs</h3><p>Gold, silver and oil.</p><span class="chip">XAUUSD</span><span class="chip">WTI</span></div>
+<div class="card"><h3>Crypto CFDs</h3><p>Trade 24/7, weekends included.</p><span class="chip">BTCUSD</span><span class="chip">ETHUSD</span></div>
+<div class="card"><h3>Futures</h3><p>Contract-based trading with exchange-style tick values.</p><span class="chip">ES</span><span class="chip">NQ</span><span class="chip">CL</span><span class="chip">GC</span></div></div>
+<h2>RR Labs</h2><p class="sub">Free tools to sharpen your edge before you risk a fee.</p>
+<div class="grid3"><div class="card"><h3>Position size calculator</h3><p>Get the right lots or contracts for any market from your risk and stop loss.</p></div><div class="card"><h3>Pass simulator</h3><p>Test your win rate and reward-to-risk against each account’s rules.</p></div><div class="card"><h3>Live terminal</h3><p>Practise on simulated prices with the real loss limits enforced.</p></div></div>
+<p style="margin-top:16px"><a class="btn" href="#labs">Open RR Labs</a></p>
+<h2>Features built for traders</h2><p class="sub">Everything in one platform.</p>
+<div class="grid3"><div class="card"><h3>Direct payouts</h3><p>Request a payout once you are funded and it is sent straight away.</p></div><div class="card"><h3>Scaling plan</h3><p>Hit 10% profit over 3 months and we raise your account by 25%.</p></div><div class="card"><h3>Live dashboard</h3><p>Phase tracker, drawdown meters and a trade journal in real time.</p></div><div class="card"><h3>Leaderboard</h3><p>Monthly rankings with bonus rewards for the top 3.</p></div><div class="card"><h3>Affiliate program</h3><p>Earn up to 18% commission on every challenge you refer.</p></div><div class="card"><h3>24/7 support</h3><p>Live chat and a Discord community of funded traders.</p></div></div>
+<h2>A word from the CEO</h2><div class="card ceo"><div class="av">R</div><div style="flex:1;min-width:240px"><p style="color:var(--text);margin:0 0 6px">“I started RR Markets so talented traders are never held back by small capital. Our rules are simple, our payouts are fast, and we only win when you do.”</p><b>Rehan, Founder &amp; CEO</b></div></div>
+<h2 id="faq">FAQ</h2><p class="sub"></p>
+<details><summary>Do I need to upload ID to start?</summary><p>No. You can buy an account, trade and request payouts without uploading documents. We may ask for verification if our automated risk checks flag a payout.</p></details>
+<details><summary>What are Phase 1 and Phase 2?</summary><p>The 2-Step account has two evaluation phases with a profit target each. The 1-Step has one phase. Instant Funding has none.</p></details>
+<details><summary>Is the capital real?</summary><p>Evaluation accounts run in a simulated environment. Funded traders receive payouts based on their performance.</p></details>
+<details><summary>Which markets can I trade?</summary><p>Forex, index CFDs, metals, energies, crypto CFDs and futures contracts.</p></details>
+<details><summary>When do I get my fee back?</summary><p>The challenge fee is refunded with your first profit payout.</p></details>
+<section class="cta"><h2>Ready to get funded?</h2><p style="margin:0 0 20px;opacity:.9">Join traders on RR Markets today.</p><a class="btn" href="#plans" data-s="plans">Choose Your Account</a></section>
+<footer>© 2026 RR Markets. Trading involves risk. Evaluation accounts are simulated and no real capital is traded during the challenge phase. Past performance does not guarantee future results. Demo website, concept only.</footer></div>
+<div id="app" hidden></div>
+<p class="mute" style="text-align:center;margin-top:30px">Demo site. No real payments, trading or payouts take place. <a href="#home" onclick="try{localStorage.removeItem('rr2')}catch(e){}location.reload()">Reset demo data</a></p>
+</div><script>
+const $=s=>document.querySelector(s),fmt=n=>'$'+Number(n).toLocaleString();
+const SZ=[10000,25000,50000,100000,200000];
+const TY={one:{n:'1-Step',ph:[10],dd:6,dl:3,sp:80,tr:'Static',fee:[99,219,349,579,1049],d:'One phase and simple rules.'},
+two:{n:'2-Step',ph:[8,5],dd:10,dl:5,sp:80,tr:'Static',fee:[69,149,269,459,849],d:'Two phases and the lowest fee.'},
+ins:{n:'Instant Funding',ph:[],dd:4,dl:2,sp:70,tr:'Trailing',fee:[149,329,549,949,1749],d:'Trade funded from day one.'},
+fut:{n:'Futures',ph:[6],dd:4,dl:2,sp:90,tr:'Trailing (EOD)',fee:[129,229,329,549,999],d:'Contract-based trading, one phase.'}};
+const MK={EURUSD:{c:'Forex',p:1.085,v:.0004,m:100000,d:4,k:.0001},GBPUSD:{c:'Forex',p:1.27,v:.0004,m:100000,d:4,k:.0001},
+US30:{c:'Index CFDs',p:39000,v:.0007,m:1,d:0,k:1},NAS100:{c:'Index CFDs',p:18500,v:.0008,m:1,d:0,k:1},GER40:{c:'Index CFDs',p:18000,v:.0007,m:1,d:0,k:1},
+XAUUSD:{c:'Metals and Energy CFDs',p:2350,v:.0008,m:100,d:2,k:.1},WTI:{c:'Metals and Energy CFDs',p:78,v:.001,m:1000,d:2,k:.01},
+BTCUSD:{c:'Crypto CFDs',p:68000,v:.0015,m:1,d:0,k:1},ETHUSD:{c:'Crypto CFDs',p:3500,v:.0015,m:10,d:1,k:.1},
+ES:{c:'Futures',p:5300,v:.0006,m:50,d:2,k:.25},NQ:{c:'Futures',p:18500,v:.0008,m:20,d:2,k:.25},CL:{c:'Futures',p:78,v:.001,m:1000,d:2,k:.01},GC:{c:'Futures',p:2350,v:.0008,m:100,d:1,k:.1}};
+const S={user:null,type:'two',plan:50000,coupon:0,paid:false,phase:1,profit:0,payouts:[],pos:[],cur:'EURUSD',failed:false,hwm:0,day:0,cfg:{kyc:false},kyc:{status:'none',doc:''}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('rr2')||'{}'))}catch(e){}
+if(!TY[S.type])S.type='two';if(!MK[S.cur])S.cur='EURUSD';if(!SZ.includes(S.plan))S.plan=50000;
+const T=()=>TY[S.type],fee=(t,z)=>TY[t].fee[SZ.indexOf(z)],go=r=>{location.hash=r};
+const H={};Object.keys(MK).forEach(k=>H[k]=[MK[k].p]);
+const pl=x=>x.d*(MK[x.s].p-x.e)*x.l*MK[x.s].m,fl=()=>S.pos.reduce((a,x)=>a+pl(x),0),eq=()=>S.plan+S.profit+fl();
+const floor=()=>T().tr==='Static'?S.plan*(1-T().dd/100):Math.min(S.plan,(S.hwm||S.plan)-S.plan*T().dd/100);
+const optg=sel=>{const g={};Object.keys(MK).forEach(k=>(g[MK[k].c]=g[MK[k].c]||[]).push(k));return Object.keys(g).map(c=>'<optgroup label="'+c+'">'+g[c].map(k=>'<option '+(k===sel?'selected':'')+'>'+k+'</option>').join('')+'</optgroup>').join('')};
+const sgn=v=>(v<0?'-':'+')+fmt(Math.abs(Math.round(v)));
+function startNow(){go(S.user?'checkout':'signup')}
+/* home */
+function plans(){const t=T(),i=SZ.indexOf(S.plan);
+$('#ttabs').innerHTML=Object.keys(TY).map(k=>'<button data-k="'+k+'" class="'+(k===S.type?'on':'')+'">'+TY[k].n+'</button>').join('');
+$('#tabs').innerHTML=SZ.map(z=>'<button data-z="'+z+'" class="'+(z===S.plan?'on':'')+'">'+fmt(z)+'</button>').join('');
+$('#price').innerHTML='$'+t.fee[i]+' <small>/ '+fmt(S.plan)+'</small>';$('#pd').textContent=t.n+': '+t.d;
+const p=S.plan,rows=[['Account size',fmt(p)],['Phase 1 target',t.ph[0]?t.ph[0]+'% ('+fmt(p*t.ph[0]/100)+')':'None'],['Phase 2 target',t.ph[1]?t.ph[1]+'%':'None'],['Max daily loss',t.dl+'% ('+fmt(p*t.dl/100)+')'],['Max drawdown',t.dd+'% '+t.tr.toLowerCase()],['Profit split',t.sp+'%'],['ID upload','Not required']];
+$('#tbl').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')}
+function cmp(){const K=Object.keys(TY),R=[['Phases',t=>t.ph.length||'None'],['Phase 1 target',t=>t.ph[0]?t.ph[0]+'%':'-'],['Phase 2 target',t=>t.ph[1]?t.ph[1]+'%':'-'],['Daily loss',t=>t.dl+'%'],['Max drawdown',t=>t.dd+'% '+t.tr.toLowerCase()],['Profit split',t=>t.sp+'%'],['Fee from',t=>'$'+t.fee[0]]];
+$('#cmpt').innerHTML='<table class="cmp"><tr><th></th>'+K.map(k=>'<th>'+TY[k].n+'</th>').join('')+'</tr>'+R.map(r=>'<tr><td>'+r[0]+'</td>'+K.map(k=>'<td>'+r[1](TY[k])+'</td>').join('')+'</tr>').join('')+'</table>'}
+$('#ttabs').onclick=e=>{if(e.target.dataset.k){S.type=e.target.dataset.k;plans()}};
+$('#tabs').onclick=e=>{if(e.target.dataset.z){S.plan=+e.target.dataset.z;plans()}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(a){e.preventDefault();document.getElementById(a.dataset.s).scrollIntoView({behavior:'smooth'})}});
+plans();cmp();
+/* portal */
+const MENU=['home','signup','checkout','dashboard','terminal','labs','payout','leaderboard','affiliate','legal','admin'],ROUTES=MENU.concat('verify'),LBL={home:'Home',signup:'Sign up',checkout:'Checkout',dashboard:'Dashboard',terminal:'Terminal',labs:'Labs',payout:'Payouts',leaderboard:'Leaderboard',affiliate:'Affiliates',legal:'Legal',admin:'Admin (demo)'};
+function nav(r){$('#menu').innerHTML=MENU.map(x=>'<a href="#'+x+'" class="'+(x===r?'on':'')+'">'+LBL[x]+'</a>').join('')}
+function gate(r){if(['home','signup','legal','admin','labs'].includes(r))return r;if(!S.user)return 'signup';if(['dashboard','terminal','payout'].includes(r)&&!S.paid)return 'checkout';return r}
+function render(){try{localStorage.setItem('rr2',JSON.stringify(S))}catch(e){}
+let r=location.hash.slice(1);if(!ROUTES.includes(r))r='home';const g=gate(r);if(g!==r){go(g);return}
+nav(r);const h=r==='home';$('#home').hidden=!h;$('#app').hidden=h;scrollTo(0,0);if(!h)V[r]()}
+function rp(){const e=$('#pos');if(!e)return;e.innerHTML=S.pos.length?'<table><tr><th>Symbol</th><th>Side</th><th>Size</th><th>Entry</th><th>P&amp;L</th><th></th></tr>'+S.pos.map((x,i)=>'<tr><td>'+x.s+'</td><td>'+(x.d>0?'Buy':'Sell')+'</td><td>'+x.l+'</td><td>'+x.e.toFixed(MK[x.s].d)+'</td><td class="pl" data-i="'+i+'"></td><td><button class="btn g" style="margin:0;padding:6px 12px" data-i="'+i+'">Close</button></td></tr>').join('')+'</table>':'<p class="mute">No open positions.</p>'}
+function draw(){const c=$('#cv');if(!c)return;const h=H[S.cur],i=MK[S.cur],x=c.getContext&&c.getContext('2d');
+$('#pxl').textContent=i.p.toFixed(i.d);const f=fl(),fv=$('#flv');$('#eqv').textContent=fmt(Math.round(eq()));$('#flr').textContent=fmt(Math.round(floor()));fv.textContent=sgn(f);fv.style.color=f<0?'#dc2626':'var(--ok)';
+document.querySelectorAll('.pl').forEach(t=>{const v=pl(S.pos[t.dataset.i]);t.textContent=sgn(v);t.style.color=v<0?'#dc2626':'var(--ok)'});
+if(!x)return;const W=c.width,Hh=c.height,mn=Math.min(...h),mx=Math.max(...h),rg=(mx-mn)||1e-9;x.clearRect(0,0,W,Hh);x.strokeStyle='#e11d48';x.lineWidth=2;x.beginPath();h.forEach((v,j)=>{const X=j/119*W,Y=Hh-(v-mn)/rg*(Hh-20)-10;j?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()}
+function tick(){for(const k in MK){const i=MK[k];i.p*=1+(Math.random()-.5)*i.v*2;H[k].push(i.p);if(H[k].length>120)H[k].shift()}
+if(S.paid&&!S.failed){const e=eq();S.hwm=Math.max(S.hwm||S.plan,e);if(e<floor()||e<(S.day||S.plan)-S.plan*T().dl/100){S.failed=true;S.profit+=Math.round(fl());S.pos=[];if(location.hash==='#terminal')render()}}
+if(location.hash==='#terminal')draw()}
+setInterval(tick,1000);
+const V={
+signup(){$('#app').innerHTML=`<h1>Create your account</h1><p class="sub">No ID upload needed. Start in under a minute.</p><div class="card"><div class="row"><div><label>Full name</label><input id="n" value="${S.user?S.user.name:''}"></div><div><label>Email</label><input id="e" type="email" value="${S.user?S.user.email:''}"></div></div><div class="row"><div><label>Country</label><select id="c"><option>India</option><option>United Arab Emirates</option><option>United Kingdom</option><option>Other</option></select></div><div><label>Password</label><input id="p" type="password" placeholder="At least 8 characters"></div></div><label class="chk"><input type="checkbox" id="t"> I am 18 or older and accept the <a href="#legal">Terms and Risk Disclosure</a>.</label><div class="err" id="er"></div><button class="btn" id="go">Create account</button></div>`;
+$('#go').onclick=()=>{const n=$('#n').value.trim(),e=$('#e').value.trim(),p=$('#p').value;const m=!n?'Enter your name.':!/^\S+@\S+\.\S+$/.test(e)?'Enter a valid email.':p.length<8&&!S.user?'Password needs 8+ characters.':!$('#t').checked?'Please accept the terms.':'';if(m){$('#er').textContent=m;return}S.user={name:n,email:e,country:$('#c').value};go('checkout')}},
+checkout(){if(S.paid){$('#app').innerHTML=`<h1>Account active</h1><div class="card"><p>Your ${T().n} ${fmt(S.plan)} account is live.</p><button class="btn" onclick="go('dashboard')">Open dashboard</button></div>`;return}
+const base=fee(S.type,S.plan),disc=Math.round(base*S.coupon),tot=base-disc;
+$('#app').innerHTML=`<h1>Start your challenge</h1><p class="sub">One-time fee, refunded with your first payout.</p><div class="row"><div class="card"><label>Account type</label><select id="ty">${Object.keys(TY).map(k=>'<option value="'+k+'" '+(k===S.type?'selected':'')+'>'+TY[k].n+'</option>').join('')}</select><label>Account size</label><select id="pl">${SZ.map(z=>'<option value="'+z+'" '+(z===S.plan?'selected':'')+'>'+fmt(z)+'</option>').join('')}</select><label>Coupon code</label><div style="display:flex;gap:8px"><input id="cp" placeholder="Try RR10"><button class="btn g" style="margin:0" id="ac">Apply</button></div><div class="err" id="er"></div><label>Payment method</label><select><option>Card (via payment gateway)</option><option>UPI</option><option>Crypto (USDT)</option></select><div class="note">Card details are collected on the gateway’s secure page, never on this site.</div></div>
+<div class="card"><h2>Order summary</h2><table><tr><td>${T().n} ${fmt(S.plan)}</td><td>${fmt(base)}</td></tr><tr><td>Discount</td><td>-${fmt(disc)}</td></tr><tr><th>Total</th><th>${fmt(tot)}</th></tr></table><p class="mute" style="margin-top:10px">${T().ph.length?'Phases: '+T().ph.map((x,i)=>'Phase '+(i+1)+' '+x+'%').join(', '):'No evaluation. Funded from day one.'}</p><label class="chk"><input type="checkbox" id="ag"> I agree to the <a href="#legal">terms and risk disclosure</a>.</label><button class="btn" id="py" style="width:100%">Pay ${fmt(tot)} (demo)</button></div></div>`;
+$('#ty').onchange=e=>{S.type=e.target.value;render()};$('#pl').onchange=e=>{S.plan=+e.target.value;render()};
+$('#ac').onclick=()=>{if($('#cp').value.trim().toUpperCase()==='RR10'){S.coupon=.1;render()}else $('#er').textContent='Invalid code.'};
+$('#py').onclick=()=>{if(!$('#ag').checked){$('#er').textContent='Please accept the terms.';return}S.paid=true;S.phase=T().ph.length?1:'F';S.profit=0;S.pos=[];S.failed=false;S.hwm=S.plan;S.day=S.plan;go('dashboard')}},
+dashboard(){const t=T(),p=S.plan,F=S.phase==='F',tg=F?0:p*t.ph[S.phase-1]/100,pr=S.profit,hit=!F&&pr>=tg,e=eq();
+const st=t.ph.map((_,i)=>'Phase '+(i+1)).concat('Funded'),cur=F?st.length-1:S.phase-1;
+const dlu=Math.max(0,(S.day||p)-e),ddu=Math.max(0,(t.tr==='Static'?p:(S.hwm||p))-e),B=(u,m,c)=>'<div class="mute">'+c+': '+fmt(Math.round(u))+' of '+fmt(Math.round(m))+'</div><div class="bar r"><div style="width:'+Math.min(100,u/m*100)+'%"></div></div>';
+$('#app').innerHTML=`<h1>Welcome, ${S.user.name.split(' ')[0]}</h1><p class="sub">${t.n} account, ${fmt(p)}</p><div class="stp">${st.map((s,i)=>'<div class="'+(i<cur?'done':i===cur?'on':'')+'">'+s+'</div>').join('')}</div>
+<div class="row"><div class="card"><div class="mute">Equity</div><div class="big">${fmt(Math.round(e))}</div></div><div class="card"><div class="mute">${F?'Profit':'Phase profit'}</div><div class="big" style="color:${pr<0?'#dc2626':'var(--ok)'}">${sgn(pr)}</div></div><div class="card"><div class="mute">Split</div><div class="big">${t.sp}%</div></div></div>
+<div class="card"><h2>Rules tracker</h2>${F?'<div class="mute">Funded account: no profit target.</div>':'<div class="mute">Profit target: '+fmt(Math.max(0,pr))+' of '+fmt(tg)+' ('+t.ph[S.phase-1]+'%)</div><div class="bar"><div style="width:'+Math.max(0,Math.min(100,pr/tg*100))+'%"></div></div>'}${B(dlu,p*t.dl/100,'Daily loss used')}${B(ddu,p*t.dd/100,'Drawdown used ('+t.tr.toLowerCase()+')')}</div>
+<div class="card">${hit?'<h2>Target reached</h2><p class="sub">'+(S.phase<t.ph.length?'Move on to Phase '+(S.phase+1)+'.':'You are ready to be funded.')+'</p><button class="btn" id="adv">'+(S.phase<t.ph.length?'Start Phase '+(S.phase+1):'Get funded')+'</button> ':'<h2>Next step</h2><p class="sub">Keep trading to hit your goal.</p>'}<button class="btn g" onclick="go('terminal')">Open terminal</button> <button class="btn g" id="bt">Simulate a winning trade (+1%)</button> ${F?'<button class="btn" onclick="go(\'payout\')">Request payout</button>':''}</div>`;
+if(hit)$('#adv').onclick=()=>{S.phase=S.phase<t.ph.length?S.phase+1:'F';S.profit=0;S.pos=[];S.day=p;S.hwm=p;render()};
+$('#bt').onclick=()=>{S.profit+=Math.round(p*.01);render()}},
+terminal(){if(!S.day)S.day=S.plan+S.profit;const fut=MK[S.cur].c==='Futures';
+$('#app').innerHTML=`<h1>Trading terminal</h1><p class="sub">Simulated prices (demo). ${T().n} loss limits are enforced live.</p>${S.failed?'<div class="card" style="border-color:#dc2626"><b>Account breached.</b> A loss limit was hit and positions were closed.<br><button class="btn g" id="rs">Reset demo account</button></div>':''}
+<div class="row"><div class="card"><div class="mute">Equity</div><div class="big" id="eqv"></div></div><div class="card"><div class="mute">Floating P&amp;L</div><div class="big" id="flv"></div></div><div class="card"><div class="mute">Drawdown floor</div><div class="big" id="flr"></div></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><select id="is" style="width:auto">${optg(S.cur)}</select><b class="big" id="pxl"></b></div><canvas id="cv" width="760" height="260" style="width:100%;margin-top:10px"></canvas>
+<div class="row" style="align-items:end"><div><label id="lbl">${fut?'Contracts':'Lots'}</label><input id="lt" type="number" value="${fut?1:0.5}" min="${fut?1:0.01}" max="10" step="${fut?1:0.01}"></div><button class="btn" id="by" ${S.failed?'disabled':''}>Buy</button><button class="btn g" id="sl" ${S.failed?'disabled':''}>Sell</button></div></div><div class="card"><h2>Open positions</h2><div id="pos"></div></div>`;
+const op=d=>{const f=MK[S.cur].c==='Futures';let l=Math.min(10,Math.max(f?1:.01,+$('#lt').value||(f?1:.1)));if(f)l=Math.round(l);S.pos.push({s:S.cur,d,l,e:MK[S.cur].p});rp();draw()};
+$('#by').onclick=()=>op(1);$('#sl').onclick=()=>op(-1);$('#is').onchange=e=>{S.cur=e.target.value;render()};
+$('#pos').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;S.profit+=Math.round(pl(S.pos[i]));S.pos.splice(i,1);rp();draw()};
+if(S.failed)$('#rs').onclick=()=>{S.failed=false;S.profit=0;S.pos=[];S.day=S.plan;S.hwm=S.plan;render()};rp();draw()},
+labs(){$('#app').innerHTML=`<h1>RR Labs</h1><p class="sub">Free tools to plan your trades and test your edge.</p><div class="tabs"><button id="l1" class="on">Position size</button><button id="l2">Pass simulator</button></div><div id="lb"></div>`;
+const L1=()=>{$('#lb').innerHTML=`<div class="card"><div class="row"><div><label>Instrument</label><select id="pi">${optg(S.cur)}</select></div><div><label>Balance ($)</label><input id="pb" type="number" value="${S.plan}"></div></div><div class="row"><div><label>Risk per trade (%)</label><input id="pr" type="number" value="1" step=".1"></div><div><label>Stop loss (pips or ticks)</label><input id="ps" type="number" value="20"></div></div><div class="note">Money at risk: <b id="o1"></b> &middot; Position: <b id="o2"></b></div></div>`;
+const u=()=>{const m=MK[$('#pi').value],rk=$('#pb').value*$('#pr').value/100,q=rk/(Math.max(.0001,$('#ps').value)*m.k*m.m),f=m.c==='Futures';$('#o1').textContent=fmt(Math.round(rk));$('#o2').textContent=(f?Math.floor(q)+' contracts':q.toFixed(2)+' lots')};['pi','pb','pr','ps'].forEach(i=>$('#'+i).oninput=u);u()};
+const L2=()=>{$('#lb').innerHTML=`<div class="card"><div class="row"><div><label>Account type</label><select id="sy">${Object.keys(TY).map(k=>'<option value="'+k+'" '+(k===S.type?'selected':'')+'>'+TY[k].n+'</option>').join('')}</select></div><div><label>Win rate (%)</label><input id="sw" type="number" value="45"></div></div><div class="row"><div><label>Reward to risk</label><input id="sr" type="number" value="2" step=".1"></div><div><label>Risk per trade (%)</label><input id="sk" type="number" value="0.5" step=".1"></div></div><button class="btn" id="run">Run 1,500 simulations</button><div class="note" id="out">Results appear here.</div></div>`;
+$('#run').onclick=()=>{const t=TY[$('#sy').value],w=$('#sw').value/100,rr=+$('#sr').value,rk=+$('#sk').value,tg=t.ph[0]||5;let pa=0,fa=0,tt=0;for(let i=0;i<1500;i++){let e=0,n=0;while(n<400){n++;e+=Math.random()<w?rk*rr:-rk;if(e>=tg){pa++;tt+=n;break}if(e<=-t.dd){fa++;break}}}
+$('#out').innerHTML='Hit the '+tg+'% target: <b>'+(pa/15).toFixed(1)+'%</b><br>Breached the '+t.dd+'% drawdown: <b>'+(fa/15).toFixed(1)+'%</b><br>Average trades to pass: <b>'+(pa?Math.round(tt/pa):'-')+'</b><br><span class="mute">A simple model. Real trading includes costs and slippage.</span>'}};
+L1();$('#l1').onclick=()=>{$('#l1').className='on';$('#l2').className='';L1()};$('#l2').onclick=()=>{$('#l2').className='on';$('#l1').className='';L2()}},
+payout(){const t=T(),F=S.phase==='F',share=Math.max(0,Math.round(S.profit*t.sp/100)),need=S.cfg.kyc&&S.kyc.status!=='approved',can=F&&share>0&&!need;
+$('#app').innerHTML=`<h1>Payouts</h1><p class="sub">Your split is ${t.sp}%. Payouts are sent directly.</p><div class="row"><div class="card"><div class="mute">Available to withdraw</div><div class="big">${fmt(share)}</div></div><div class="card"><div class="mute">Fee refund with first payout</div><div class="big">${fmt(fee(S.type,S.plan)-Math.round(fee(S.type,S.plan)*S.coupon))}</div></div></div>
+<div class="card"><h2>Request payout</h2>${!F?'<div class="note" style="margin:0 0 12px">Payouts unlock once your account is funded.</div>':need?'<div class="note" style="margin:0 0 12px">ID verification is turned on. <a href="#verify">Verify now</a>.</div>':''}<label>Method</label><select id="m"><option>Wise</option><option>Bank transfer</option><option>UPI</option><option>USDT (TRC20)</option></select><label>Account or wallet details</label><input id="h" placeholder="Account number, UPI ID or wallet address"><div class="err" id="er"></div><button class="btn" id="rq" ${can?'':'disabled'}>Request ${fmt(share)}</button></div>
+<div class="card"><h2>History</h2>${S.payouts.length?'<table><tr><th>Date</th><th>Method</th><th>Amount</th><th>Status</th></tr>'+S.payouts.map(x=>'<tr><td>'+x.d+'</td><td>'+x.m+'</td><td>'+fmt(x.a)+'</td><td><span class="pill '+(x.s==='Paid'?'p-ok':x.s==='Rejected'?'p-no':'p-wait')+'">'+x.s+'</span></td></tr>').join('')+'</table>':'<p class="mute">No payouts yet.</p>'}</div>`;
+if(can)$('#rq').onclick=()=>{if(!$('#h').value.trim()){$('#er').textContent='Enter where to send the payout.';return}S.payouts.unshift({d:new Date().toLocaleDateString(),m:$('#m').value,a:share,s:'Paid'});S.profit=0;render()}},
+verify(){const k=S.kyc;$('#app').innerHTML=`<h1>Verification</h1><div class="card">${k.status==='approved'?'<span class="pill p-ok">Approved</span>':k.status==='pending'?'<span class="pill p-wait">Under review</span><p class="sub">An admin will review it shortly.</p>':'<label>ID document</label><input type="file" id="f1" accept="image/*,.pdf"><label>Proof of address</label><input type="file" id="f2" accept="image/*,.pdf"><label class="chk"><input type="checkbox" id="sf"> I completed the selfie check (demo)</label><div class="err" id="er"></div><button class="btn" id="sb">Submit</button>'}</div><div class="note">This step only applies when the admin turns on ID checks.</div>`;
+if(k.status==='none')$('#sb').onclick=()=>{if(!$('#f1').files[0]||!$('#f2').files[0]||!$('#sf').checked){$('#er').textContent='Add both files and complete the selfie.';return}k.doc=$('#f1').files[0].name;k.status='pending';render()}},
+leaderboard(){const rows=[['AlphaWolf','IN',12.4],['PipHunter','AE',10.8],['NovaFX','UK',9.6],['QuantMira','SG',8.9],['SwingKing','DE',7.7],['TrendNinja','BR',6.5],['GoldRush','ZA',5.9]],me=[S.user.name.split(' ')[0]+' (you)','-',+(S.profit/S.plan*100).toFixed(1)];rows.push(me);rows.sort((a,b)=>b[2]-a[2]);
+$('#app').innerHTML=`<h1>Monthly leaderboard</h1><p class="sub">The top 3 traders win bonus rewards. Demo data.</p><div class="card"><table><tr><th>#</th><th>Trader</th><th>Region</th><th>Return</th></tr>${rows.map((r,i)=>'<tr'+(r===me?' style="font-weight:700"':'')+'><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'%</td></tr>').join('')}</table></div>`},
+affiliate(){const code=S.user.name.replace(/\W/g,'').slice(0,6).toUpperCase()||'RR';
+$('#app').innerHTML=`<h1>Affiliate program</h1><p class="sub">Earn commission on every challenge you refer.</p><div class="card"><label>Your referral link</label><input readonly value="https://rrmarkets.example/?ref=${code}"><label>Referrals per month: <b id="rv">10</b></label><input type="range" id="rg" min="1" max="150" value="10"><div class="row" style="margin-top:12px"><div><div class="mute">Commission rate</div><div class="big" id="cr"></div></div><div><div class="mute">Estimated monthly earnings</div><div class="big" id="ce"></div></div></div><div class="note">Tiers: 12% up to 24 referrals, 15% from 25, 18% from 100. Based on an average $300 challenge fee.</div></div>`;
+const u=()=>{const n=+$('#rg').value,r=n>=100?.18:n>=25?.15:.12;$('#rv').textContent=n;$('#cr').textContent=Math.round(r*100)+'%';$('#ce').textContent=fmt(Math.round(n*300*r))};$('#rg').oninput=u;u()},
+admin(){const k=S.kyc.status,pp=S.payouts;
+$('#app').innerHTML=`<h1>Admin panel <span class="pill p-wait">demo</span></h1><div class="row"><div class="card"><div class="mute">Traders</div><div class="big">${128+(S.user?1:0)}</div></div><div class="card"><div class="mute">Challenge revenue</div><div class="big">${fmt(41250+(S.paid?fee(S.type,S.plan):0))}</div></div><div class="card"><div class="mute">Paid out</div><div class="big">${fmt(pp.filter(x=>x.s==='Paid').reduce((a,x)=>a+x.a,0))}</div></div></div>
+<div class="card"><h2>Settings</h2><label class="chk"><input type="checkbox" id="kc" ${S.cfg.kyc?'checked':''}> Require ID verification before payouts</label><p class="mute" style="margin:8px 0 0">Off by default, so payouts are direct. Banks, payment gateways and AML law usually expect checks on real money, so turn this on before a real launch.</p></div>
+<div class="card"><h2>Verification queue</h2>${k==='pending'?'<table><tr><td>'+S.user.name+'</td><td>'+S.kyc.doc+'</td><td style="text-align:right"><button class="btn" id="ka" style="margin:0">Approve</button> <button class="btn g" id="kr" style="margin:0">Reject</button></td></tr></table>':'<p class="mute">Nothing pending.</p>'}</div>
+<div class="card"><h2>Payouts</h2>${pp.length?'<table>'+pp.map(x=>'<tr><td>'+x.d+'</td><td>'+x.m+'</td><td>'+fmt(x.a)+'</td><td>'+x.s+'</td></tr>').join('')+'</table>':'<p class="mute">No payouts yet.</p>'}</div>`;
+$('#kc').onchange=e=>{S.cfg.kyc=e.target.checked;render()};
+if(k==='pending'){$('#ka').onclick=()=>{S.kyc.status='approved';render()};$('#kr').onclick=()=>{S.kyc.status='none';render()}}},
+legal(){$('#app').innerHTML=`<h1>Legal and compliance</h1><p class="sub">Placeholder text. Have a qualified lawyer write the final versions.</p><div class="card legal"><h3>Terms of service</h3><p>RR Markets provides simulated trading evaluations. Evaluation and funded accounts use simulated capital. Fees buy access to the evaluation service. Profit shares are paid for performance as set out in your agreement.</p><h3>Risk disclosure</h3><p>Trading Forex, CFDs and futures carries a high risk of loss. Passing an evaluation does not guarantee future results or income.</p><h3>Verification and AML</h3><p>You can start without uploading documents. We run automated risk checks and may require identity verification, or refuse or reverse a payout, if a check fails or the law requires it.</p><h3>Refund policy</h3><p>Challenge fees are refunded with the first profit payout on a funded account. Fees are otherwise non-refundable once the account is issued.</p><h3>Prohibited conduct</h3><p>Account sharing, latency arbitrage, identity fraud and abuse of platform errors lead to account closure.</p><h3>Privacy</h3><p>We collect only the data needed to run your account and meet legal duties.</p><h3>Restricted regions</h3><p>Service is unavailable where local law prohibits it.</p></div>`}};
+$('#th').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
+addEventListener('hashchange',render);render();
+</script></body></html>

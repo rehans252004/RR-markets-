@@ -1,0 +1,6 @@
+{
+  "name": "RR Markets",
+  "description": "RR Markets — Real-time global markets platform, funded trading evaluations, advanced charting, alerts, and paper trading.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
